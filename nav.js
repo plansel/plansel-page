@@ -50,3 +50,6 @@
   const go = () => { if (!touched) document.getElementById(id).scrollIntoView(); };
   go(); addEventListener("load", () => { go(); setTimeout(() => { go(); r.style.scrollBehavior = ""; }, 400); });
 })();
+
+/* Besucherzähler (zaehler.js) auf jeder Seite mit nav.js laden */
+(() => { const s = document.createElement("script"); s.src = "/zaehler.js"; s.defer = true; document.head.appendChild(s); })();
