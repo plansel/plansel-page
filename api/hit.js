@@ -10,7 +10,7 @@ module.exports = async (req, res) => {
 
   let body = req.body || {};
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
-  const ref = typeof body.r === "string" && HOST.test(body.r) && !/(^|\.)plansel\.com$/.test(body.r) ? body.r.replace(/^www\./, "") : "";
+  const ref = typeof body.r === "string" && HOST.test(body.r) && !/(^|\.)plansel\.com$|^plansel(02|-page)?\.vercel\.app$/.test(body.r) ? body.r.replace(/^www\./, "") : "";
   const page = typeof body.p === "string" ? body.p.slice(0, 120) : "/";
   const cc = String(req.headers["x-vercel-ip-country"] || "").toUpperCase();
   const now = Date.now(), p = periods(), who = visitorKey(req, p.d);

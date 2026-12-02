@@ -96,7 +96,7 @@ function zeichne(s) {
 }
 
 async function lade() {
-  if (!/(^|\.)plansel\.com$/.test(location.hostname)) { zeichne(DEMO); return false; }
+  if (!/(^|\.)plansel\.com$|^plansel(02|-page)?\.vercel\.app$/.test(location.hostname)) { zeichne(DEMO); return false; }
   try {
     const r = await fetch("/api/stats", { cache: "no-store" });
     if (!r.ok) throw 0;
