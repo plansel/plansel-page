@@ -884,6 +884,11 @@ img.zoomable:hover, img.zoomable:focus-visible { box-shadow: 0 0 0 3px var(--gol
 .pn-tile:hover .pn-go::after { transform: translateX(4px); }
 .pn-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .pn-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: clamp(16px, 2vw, 24px); }
+/* Drei Panels: B2B, B2C, Lagerabverkauf */
+.pn-duo.pn-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .pn-duo.pn-trio { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .pn-duo.pn-trio { grid-template-columns: 1fr; } }
+#kaufen { scroll-margin-top: 96px; }
 .pn-panel { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .pn-pimg { position: relative; aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 20px 22px; color: #fff; isolation: isolate; overflow: hidden; }
 .pn-pimg .pn-tag { color: #e9d9b0; }
